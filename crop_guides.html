@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <h1>🌾 Crop Guides</h1>
+    <p>Manage and view all your crop care tips below.</p>
+
+    <div class="guides-grid">
+        <!-- Maize -->
+        <div class="guide-card">
+            <img src="{{ url_for('static', filename='images/maize.jpg') }}" alt="Maize">
+            <h3>Maize 🌽</h3>
+            <p>Water every 3 days during dry periods. Apply nitrogen fertilizer 3 weeks after germination.</p>
+            <button onclick="showDetails('maize')">View Details</button>
+        </div>
+
+        <!-- Tomatoes -->
+        <div class="guide-card">
+            <img src="{{ url_for('static', filename='images/tomatoes.jpg') }}" alt="Tomatoes">
+            <h3>Tomatoes 🍅</h3>
+            <p>Keep soil moist but not soggy. Use organic compost for better yield and taste.</p>
+            <button onclick= "showDetails('tomatoes')">View Details</button>
+        </div>
+
+        <!-- Spinach -->
+        <div class="guide-card">
+            <img src="{{ url_for('static', filename='images/spinach.jpg') }}" alt="Spinach">
+            <h3>Spinach 🥬</h3>
+            <p>Thrives in well-drained soil and partial shade. Harvest leaves once mature.</p>
+            <button onclick="showDetails('spinach')">View Details</button>
+        </div>
+    </div>
+    <hr>
+
+    <!-- Existing Crop Guides Section -->
+    <div class="guides-grid">
+        {% if guides %}
+            {% for guide in guides %}
+            <div class="guide-card">
+                {% if guide.image_url %}
+                    <img src="{{ guide.image_url }}" alt="{{ guide.crop_name }}">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images/crops.jpg') }}" alt="Crop">
+                {% endif %}
+
+                <h3>{{ guide.crop_name }}</h3>
+                <p>{{ guide.description }}</p>
+
+                <form action="{{ url_for('delete_crop', id=guide.id) }}" method="POST" style="margin-top:10px;">
+                    <button type="submit" class="delete-btn">🗑 Delete</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No crop guides added yet 🌱</p>
+        {% endif %}
+    </div>
+
+    <!-- 🧩 Add New Crop Form -->
+    <form action="{{ url_for('crop_guides') }}" method="POST" class="guide-form">
+        <input type="text" name="crop_name" placeholder="Crop Name" required>
+        <textarea name="description" placeholder="Crop Description" required></textarea>
+        <input type="text" name="image_url" placeholder="Image URL (optional)">
+        <button type="submit">➕ Add Guide</button>
+    </form>
+</div>
+
+<script>
+function showDetails(crop) {
+    const details = {
+        maize: `
+            <h3>🌽 Maize (Corn)</h3>
+            <p><strong>Planting:</strong> Space seeds 25–30 cm apart in rows 70–90 cm apart.</p>
+            <p><strong>Watering:</strong> Water every 3 days during dry periods.</p>
+            <p><strong>Fertilizer:</strong> Apply nitrogen 3 weeks after germination and again after tasseling.</p>
+            <p><strong>Harvest:</strong> Harvest when kernels are firm and husks start to dry.</p>
+        `,
+        tomatoes: `
+            <h3>🍅 Tomatoes</h3>
+            <p><strong>Planting:</strong> Use well-drained soil rich in organic matter.</p>
+            <p><strong>Watering:</strong> Keep soil moist but not soggy.</p>
+            <p><strong>Fertilizer:</strong> Apply compost or NPK every 2–3 weeks.</p>
+            <p><strong>Harvest:</strong> Pick fruits when fully red and firm.</p>
+        `,
+        spinach: `
+            <h3>🥬 Spinach</h3>
+            <p><strong>Planting:</strong> Sow seeds in moist soil with partial shade.</p>
+            <p><strong>Watering:</strong> Keep soil evenly moist.</p>
+            <p><strong>Fertilizer:</strong> Use compost or organic manure for strong leaves.</p>
+            <p><strong>Harvest:</strong> Pluck outer leaves when mature.</p>
+        `
+    };
+
+    // Create popup container
+    const modal = document.createElement('div');
+    modal.classList.add('modal');
+    modal.innerHTML = `
+        <div class="modal-content">
+            ${details[crop]}
+            <button onclick="closeModal()">Close</button>
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
+
+// Close modal function
+function closeModal() {
+    const modal = document.querySelector('.modal');
+    if (modal) modal.remove();
+}
+</script>
+
+{% endblock %}

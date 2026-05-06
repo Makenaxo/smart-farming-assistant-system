@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- welcome header-->
+    <header class="dashboard-header">
+        <h1>Welcome, {{ name }} 👩‍🌾</h1>
+        <p>Your personalized Smart Farming Assistant dashboard.</p>
+    </header>
+
+
+    <!--gamification -->
+    <section class="gamification-panel">
+
+        <!-- Points + Levels -->
+        <div class="points-box">
+            <h2>🎮 Your Farm Progress</h2>
+
+            <div class="points-level">
+                <p><strong>Points:</strong> {{ points }}</p>
+                <p><strong>Level:</strong> {{ level }}</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-fill" >
+
+                </div>
+            </div>
+
+            <small>Next level at {{ level *20 }} points</small>
+        </div>
+
+    
+
+    </section>
+
+
+    <div class="dashboard-grid">
+
+        <!-- Crop Guides -->
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/crops.jpg') }}" alt="Crop Guides">
+            <div class="card-content">
+                <h3>Crop Guides 🌱</h3>
+                <p>Access crop tips on watering, fertilization, spacing & more.</p>
+                <a href="{{ url_for('crop_guides') }}" class="btn">View Guides</a>
+            </div>
+        </div>
+
+        <!-- Weather Updates -->
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/weather.jpg') }}" alt="Weather Updates">
+            <div class="card-content">
+                <h3>Weather Updates ☀️</h3>
+                <p>Monitor real-time temperature, humidity and rainfall.</p>
+                <a href="{{ url_for('weather') }}" class="btn">Check Weather</a>
+            </div>
+        </div>
+
+        <!-- Reminders -->
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/reminder.jpg') }}" alt="Reminders">
+            <div class="card-content">
+                <h3>Reminders ⏰</h3>
+                <p>Stay organized: watering, fertilizing, and harvesting.</p>
+                <a href="{{ url_for('reminders') }}" class="btn">View Reminders</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container">
+        <h2>Smart Farming Assistant</h2>
+        <p>Helping you manage your crops better 🌾</p>
+    </div>
+
+</div>
+
+{% endblock %}

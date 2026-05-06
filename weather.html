@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="weather-container">
+    <h1>🌦️ Weather Updates</h1>
+    <p>Check real-time weather for your farming area.</p>
+
+    <!-- Search Form -->
+    <form method="POST" action="{{ url_for('weather') }}" class="weather-form">
+        <input type="text" name="city" placeholder="Enter city name..." required>
+        <button type="submit">Check Weather</button>
+    </form>
+
+    {% if weather %}
+    <div class="weather-card">
+        <h2>{{ weather.city }}, {{ weather.country }}</h2>
+        <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="Weather Icon">
+        <h3>{{ weather.temp }}°C</h3>
+        <p class="description">{{ weather.description | title }}</p>
+
+        <div class="weather-details">
+            <div class="detail"><strong>Humidity:</strong> {{ weather.humidity }}%</div>
+            <div class="detail"><strong>Wind:</strong> {{ weather.wind }} m/s</div>
+            <div class="detail"><strong>Pressure:</strong> {{ weather.pressure }} hPa</div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+

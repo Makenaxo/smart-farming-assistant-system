@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome!</h2>
+<p>This platform helps small-scale and urban farmers plan watering, fertilization, and get weather updates for better farming decisions.</p>
+
+<a href="{{ url_for('login') }}"><button>Login</button></a>
+<a href="{{ url_for('register') }}"><button>Register</button></a>
+
+<section class="reviews-section">
+    <h2>🌟 What Farmers Say</h2>
+
+    <div class="reviews-list">
+        {% if reviews %}
+            {% for r in reviews %}
+                <div class="review-card">
+                    <h4>{{ r.name }}</h4>
+                    <p>{{ r.review }}</p>
+                    <small>{{ r.created_at.strftime('%b %d, %Y') }}</small>
+                    {% if session.get('user_id') == r.user_id %}
+                        <form action="{{ url_for('delete_review', review_id=r.id) }}" method="POST" style="margin-top:10px;">
+                            <button class="delete-btn">Delete</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No reviews yet. Be the first to share your experience! 🌱</p>
+        {% endif %}
+    </div>
+
+    {% if session.get('user_id') %}
+    <form action="{{ url_for('add_review') }}" method="POST" class="review-form">
+        <textarea name="review" placeholder="Share your experience..." required></textarea>
+        <button type="submit">Submit Review ⭐</button>
+    </form>
+    {% else %}
+        <p><a href="{{ url_for('login') }}">Log in</a> to post a review</p>
+    {% endif %}
+</section>
+
+{% endblock %}

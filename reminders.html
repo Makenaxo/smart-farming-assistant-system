@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <h1>⏰ Reminders</h1>
+    <p>Stay organized with your farming schedule.</p>
+
+    <!-- add new reminder form -->
+    <form action="{{ url_for('reminders') }}" method="POST" class="reminder-form">
+        <input type="text" name="title" placeholder="Reminder Title" required>
+        <textarea name="description" placeholder="Description (optional)"></textarea>
+        <input type="date" name="reminder_date" required>
+        <button type="submit">➕ Add Reminder</button>
+    </form>
+
+    <hr>
+
+    <!-- Existing reminders -->
+    <div class="reminders-list">
+    {% if reminders %}
+        {% for reminder in reminders %}
+            <div class="reminder-card {{ reminder.status }}">
+                <div class="reminder-header">
+                    <h3>{{ reminder.title }}</h3>
+                    <span class="badge {{ reminder.status }}">
+                        {% if reminder.status == 'overdue' %} Overdue
+                        {% elif reminder.status == 'today' %} Due Today
+                        {% else %} Upcoming
+                        {% endif %}
+                    </span>
+                </div>
+
+                <p>{{ reminder.description or "No description provided" }}</p>
+                <small>📅 {{ reminder.reminder_date }}</small>
+
+
+                <!-- delete button-->
+                <form action="{{ url_for('delete_reminder', id=reminder.id) }}" method="POST">
+                    <button type="submit" class="btn" style="background-color:#e74c3c;">🗑 Delete</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No reminders yet 🌿</p>
+    {% endif %}
+    </div>
+</div>
+
+{% endblock %}

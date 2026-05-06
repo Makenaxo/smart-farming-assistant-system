@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+    <h1>🌍 My Farm Map</h1>
+    <p>See your farm location and local weather updates.</p>
+
+    <!-- Map container -->
+    <div id="map" style="height: 500px; border-radius: 10px; margin-top: 20px;"></div>
+
+    <div id="weather-info" style="margin-top: 20px; text-align:center;">
+        <h3 id="location"></h3>
+        <p id="weather"></p>
+    </div>
+</div>
+
+<!-- api script -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+const apiKey = "e9db2a62e7be4b5e2fc8989aafdac43a"; // OpenWeather key
+
+// Initialize the map
+const map = L.map('map').setView([0, 0], 2);
+
+// Add base map layer
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// Get user location
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(showPosition, showError);
+} else {
+  alert("Geolocation not supported by this browser.");
+}
+
+function showPosition(position) {
+  const lat = position.coords.latitude;
+  const lon = position.coords.longitude;
+
+  map.setView([lat, lon], 10);
+
+  // Add marker for user farm
+  const marker = L.marker([lat, lon]).addTo(map)
+      .bindPopup("<b>Your Farm Location</b><br>Lat: " + lat.toFixed(2) + ", Lon: " + lon.toFixed(2))
+      .openPopup();
+
+  // Fetch weather data
+  fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("location").innerHTML = `${data.name}, ${data.sys.country}`;
+      document.getElementById("weather").innerHTML = `
+        🌤️ ${data.weather[0].description}<br>
+        🌡️ Temp: ${data.main.temp}°C<br>
+        💧 Humidity: ${data.main.humidity}%<br>
+        🌬️ Wind: ${data.wind.speed} m/s
+      `;
+
+      // Add weather icon popup on the map
+      const iconUrl = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+      const weatherMarker = L.marker([lat, lon], {
+        icon: L.icon({
+          iconUrl: iconUrl,
+          iconSize: [50, 50],
+          iconAnchor: [25, 50]
+        })
+      }).addTo(map);
+    })
+    .catch(err => console.error(err));
+}
+
+function showError(error) {
+  alert("Unable to access location. Please enable location permissions.");
+}
+</script>
+
+{% endblock %}

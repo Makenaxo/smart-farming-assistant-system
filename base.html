@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title if title else "Smart Farming Assistant" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</head>
+
+<body>
+  <div class="overlay">
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/farm_bg.png') }}" alt="Logo">
+            <h1>Smart Farming Assistant</h1>
+        </div>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('farm_map') }}">Farm Map</a>
+            {% if session.get('user_id') %}
+            {% if request.endpoint != 'dashboard' %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    
+
+            {% endif %}
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block content %}
+        <div class="container">
+            <h2>Welcome to Smart Farming Assistant</h2>
+            <p>Helping you manage your crops better 🌾</p>
+        {% endblock %}
+
+    </div>
+
+    <footer>
+        <p>© 2025 Smart Farming Assistant</p>
+    </footer>
+  </div>
+</body>
+</html>
